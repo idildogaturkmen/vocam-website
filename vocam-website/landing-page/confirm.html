@@ -174,29 +174,6 @@
             transform: translateY(-1px);
         }
         
-        .app-download-section {
-            margin-top: 2.5rem;
-            padding-top: 2rem;
-            border-top: 1px solid #e5e7eb;
-        }
-        
-        .app-download-title {
-            color: var(--text-dark);
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-        
-        .download-notice {
-            background: linear-gradient(45deg, var(--accent-light), var(--accent-lighter));
-            color: var(--primary-dark);
-            padding: 1rem 1.5rem;
-            border-radius: 15px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 1rem;
-        }
-        
         .help-section {
             margin-top: 2rem;
             padding-top: 1.5rem;
@@ -307,16 +284,10 @@
             <div class="success-state active" id="successState">
                 <div class="success-icon"></div>
                 <h2 class="title" id="successTitle">Email confirmed</h2>
-                <p class="subtitle" id="successSubtitle">You can close this page. Open Vocam on your Android phone and Sign In with this email — even if this page was slow to load.</p>
+                <p class="subtitle" id="successSubtitle">You can close this page. Open Vocam on your phone and Sign In with this email, even if this page was slow to load.</p>
                 
                 <div class="action-buttons">
-                    <button class="btn-primary" id="downloadAppBtn">Open Vocam on Google Play</button>
-                </div>
-
-                <div class="app-download-section">
-                    <div class="download-notice">
-                        Closed testing link: after you opt in, install Vocam from Google Play, then Sign In with this email.
-                    </div>
+                    <a class="btn-primary" id="downloadAppBtn" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev" target="_blank" rel="noopener">Get Vocam on Google Play</a>
                 </div>
 
                 <div id="recoveryForm" style="display:none; text-align:left; margin-top:1.5rem;">
@@ -393,6 +364,9 @@
 
         function setupDownloadButtons() {
             document.querySelectorAll('#downloadAppBtn, #downloadAppBtnError').forEach((btn) => {
+                if (btn.tagName === 'A') {
+                    return;
+                }
                 btn.addEventListener('click', function () {
                     window.open(PLAY_STORE_URL, '_blank');
                 });
@@ -455,7 +429,7 @@
             // page was opened. Do not wait on extra network calls.
             showSuccess(
                 'Email confirmed',
-                'You can close this page. Open Vocam on Android and Sign In with this email — even if this page was slow to load.',
+                'You can close this page. Open Vocam on your phone and Sign In with this email, even if this page was slow to load.',
                 false
             );
         }

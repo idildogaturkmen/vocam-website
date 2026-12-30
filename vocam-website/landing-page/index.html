@@ -1,43 +1,286 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vocam — Learn vocabulary from the world around you</title>
-<meta name="description" content="Point your camera at everyday objects and learn what they are called in 40+ languages. Vocam is now available on Google Play.">
-<link rel="icon" type="image/png" href="vocam_64x64.png">
-<link rel="apple-touch-icon" href="vocam-transparent.png">
-<style>
-:root{--d:#074173;--m:#1679AB;--a:#5DEBD7;--g:#C5FF95;--t:#17202a;--mut:#667085;--bg:#f7fafc}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--t);line-height:1.6}.c{width:min(1140px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:rgba(7,65,115,.97);box-shadow:0 1px 14px #0002}nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{display:flex;align-items:center;color:white;text-decoration:none;font-size:1.6rem;font-weight:800}.logo img{width:52px;height:52px;object-fit:contain}.nav{display:flex;gap:24px;align-items:center;list-style:none}.nav a{color:#fff;text-decoration:none;font-weight:600}.play-nav{background:var(--a);color:var(--d)!important;padding:10px 17px;border-radius:999px}
-.hero{background:radial-gradient(circle at 80% 20%,#5debd73b,transparent 28%),linear-gradient(135deg,var(--m),var(--d));color:#fff;padding:88px 0}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}.pill{display:inline-block;border:1px solid #ffffff44;background:#ffffff15;padding:7px 13px;border-radius:999px;font-size:.85rem;font-weight:800;margin-bottom:20px}.hero h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.02;letter-spacing:-.045em;margin-bottom:22px}.hero h1 span{background:linear-gradient(90deg,var(--a),var(--g));-webkit-background-clip:text;color:transparent}.hero p{font-size:1.15rem;max-width:680px;color:#ffffffe8;margin-bottom:28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 20px;border-radius:14px;text-decoration:none;font-weight:800}.primary{background:var(--a);color:var(--d)}.secondary{border:1px solid #ffffff66;background:#ffffff12;color:#fff}.meta{margin-top:14px;font-size:.9rem;color:#ffffffb8}.meta a{color:var(--a)}
-.phone{width:min(330px,88vw);margin:auto;background:#f8fbfd;border:9px solid #0b2740;border-radius:38px;padding:18px;box-shadow:0 30px 70px #0005;color:var(--t)}.notch{width:90px;height:22px;border-radius:999px;background:#0b2740;margin:-8px auto 20px}.brand{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--d);margin-bottom:16px}.brand img{width:36px;height:36px;object-fit:contain}.cam{height:255px;border-radius:24px;background:linear-gradient(145deg,#d8f6f1,#f6ffe9);display:grid;place-items:center;position:relative}.cup{font-size:6rem}.box{position:absolute;width:150px;height:145px;border:3px solid var(--m);border-radius:16px}.tag{position:absolute;top:46px;left:70px;background:var(--m);color:#fff;padding:4px 8px;border-radius:7px;font-size:.78rem;font-weight:800}.word{background:white;border:1px solid #e6edf3;border-radius:18px;margin-top:14px;padding:16px}.word small{color:var(--mut)}.word strong{display:block;font-size:2rem;color:var(--d)}
-.strip{border-bottom:1px solid #e6edf3}.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;padding:23px 0}.strip strong{display:block;color:var(--d)}.strip span{font-size:.9rem;color:var(--mut)}
-section{padding:82px 0}.kicker{text-align:center;color:var(--m);font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em}.title{text-align:center;font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:8px 0 12px}.sub{text-align:center;color:var(--mut);max-width:700px;margin:0 auto 40px}.features{background:var(--bg)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid #e6edf3;border-radius:22px;padding:25px;box-shadow:0 10px 28px #0741730e}.card .i{font-size:2rem;margin-bottom:12px}.card h3{color:var(--d);margin-bottom:6px}.card p{color:var(--mut)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}.n{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--g));display:grid;place-items:center;margin:0 auto 14px;font-weight:900;color:var(--d)}.steps p{color:var(--mut)}
-.android{padding-top:0}.android-card{background:linear-gradient(135deg,#0a4e82,#07385f);color:#fff;border-radius:30px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px}.android-card h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1}.android-card p{color:#ffffffd0;max-width:650px;margin-top:10px}
-.wait{background:linear-gradient(135deg,#07385f,#074173);color:#fff;text-align:center}.wait .kicker{color:var(--a)}.wait .sub{color:#ffffffc7}.form{display:flex;gap:10px;max-width:560px;margin:auto}.form input{flex:1;min-width:0;padding:15px 16px;border:0;border-radius:12px;font:inherit}.form button{border:0;cursor:pointer;font:inherit}.status{min-height:24px;margin-top:12px}
-.web{background:var(--bg)}.webbox{background:#fff;border:1px solid #e6edf3;border-radius:26px;padding:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.webbox h2{font-size:2rem;color:var(--d)}.webbox p{color:var(--mut);margin:8px 0 18px}.badge{background:linear-gradient(135deg,#5debd73b,#c5ff9552);padding:28px;border-radius:20px;text-align:center;font-size:1.2rem;font-weight:800;color:var(--d)}
-footer{background:#052f50;color:#fff;text-align:center;padding:32px}footer a{color:var(--a);margin:0 8px;text-decoration:none}
-.android-card .actions{justify-content:flex-end}@media(max-width:850px){.hero-grid,.webbox{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.android-card{flex-direction:column;align-items:flex-start}.android-card .actions{width:100%;justify-content:flex-start}}@media(max-width:680px){.nav li:not(:last-child){display:none}.grid,.steps,.strip-grid{grid-template-columns:1fr}.actions,.form{flex-direction:column}.btn{width:100%}.hero{padding:64px 0}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vocam: learn vocabulary from the world around you</title>
+  <meta name="description" content="Point your camera at everyday objects or text, see translations, hear pronunciation, save words, and practice. Vocam is free on Google Play. iOS is coming soon.">
+  <meta property="og:title" content="Vocam: learn vocabulary from the world around you">
+  <meta property="og:description" content="Scan a room, hear the word, save it, and practice. Try a mini Vocam demo in your browser.">
+  <meta property="og:image" content="https://vocam.app/media/art/bedroom-scene.webp">
+  <link rel="icon" type="image/png" href="vocam_64x64.png">
+  <link rel="apple-touch-icon" href="vocam-transparent.png">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-<header><nav class="c"><a class="logo" href="#top"><img src="vocam-transparent.png" alt="Vocam logo">Vocam</a><ul class="nav"><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#ios">iOS waitlist</a></li><li><a class="play-nav" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch">Google Play ↗</a></li></ul></nav></header>
-<main id="top">
-<section class="hero"><div class="c hero-grid"><div><div class="pill">● Now live on Android</div><h1>Turn the world around you into a <span>language lesson.</span></h1><p>Point your camera at everyday objects. Vocam recognizes what you see, translates it into 40+ languages, and helps you hear, save, and practice new vocabulary.</p><div class="actions"><a class="btn primary" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch">▶ Download on Google Play</a><a class="btn secondary" href="#ios">iPhone? Join the iOS waitlist</a><a class="btn secondary" target="_blank" rel="noopener" href="https://forms.gle/p579tQKHgEg8omQ97">Share feedback</a></div><div class="meta">Android available now · iOS coming next · <a href="./web">Web version also available</a></div></div><div class="phone"><div class="notch"></div><div class="brand"><img src="vocam-transparent.png" alt="">Vocam</div><div class="cam"><div class="cup">☕</div><div class="box"></div><div class="tag">cup · 96%</div></div><div class="word"><small>Spanish</small><strong>taza 🔊</strong><small>cup · save it, hear it, practice it</small></div></div></div></section>
-<div class="strip"><div class="c strip-grid"><div><strong>40+ languages</strong><span>Learn across a wide range of languages</span></div><div><strong>Camera-first learning</strong><span>Connect vocabulary to real objects</span></div><div><strong>Practice built in</strong><span>Save words, quiz yourself, build streaks</span></div></div></div>
-<section class="features" id="features"><div class="c"><div class="kicker">Learn from real life</div><h2 class="title">Vocabulary that starts with what you see</h2><p class="sub">Vocam turns everyday moments into quick, contextual language-learning opportunities instead of making you start from a generic word list.</p><div class="grid"><div class="card"><div class="i">📸</div><h3>Point and discover</h3><p>Use your camera to identify everyday objects and instantly learn the corresponding vocabulary.</p></div><div class="card"><div class="i">🌍</div><h3>40+ languages</h3><p>Switch target languages and explore vocabulary across major world languages and many regional options.</p></div><div class="card"><div class="i">🔊</div><h3>Hear pronunciation</h3><p>Listen to pronunciation as you learn so the word is connected to both the object and its sound.</p></div><div class="card"><div class="i">💾</div><h3>Build your vocabulary</h3><p>Save the words that matter to you instead of losing them after one camera scan.</p></div><div class="card"><div class="i">🎯</div><h3>Practice what you save</h3><p>Review with interactive practice and reinforce the vocabulary you have personally collected.</p></div><div class="card"><div class="i">🔥</div><h3>Stay consistent</h3><p>Use challenges, achievements, and streaks to turn small learning moments into a habit.</p></div></div></div></section>
-<section id="how"><div class="c"><div class="kicker">How it works</div><h2 class="title">Point. Learn. Practice.</h2><p class="sub">No vocabulary list required. Start with the objects already around you.</p><div class="steps"><div><div class="n">1</div><h3>Point your camera</h3><p>Choose something around you that you want to learn.</p></div><div><div class="n">2</div><h3>Discover the word</h3><p>Vocam identifies the object and gives you the vocabulary in your target language.</p></div><div><div class="n">3</div><h3>Save and practice</h3><p>Keep useful words, hear pronunciation, and review them later.</p></div></div></div></section>
-<section class="android"><div class="c"><div class="android-card"><div><div class="kicker" style="text-align:left;color:var(--a)">Available now</div><h2>Vocam is officially on Google Play.</h2><p>The Android app is live. Download it, point your camera at something around you, and start building vocabulary from your own world.</p></div><div class="actions"><a class="btn primary" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch_midpage">▶ Get Vocam on Google Play</a><a class="btn secondary" target="_blank" rel="noopener" href="https://forms.gle/p579tQKHgEg8omQ97">Share feedback</a></div></div></div></section>
-<section class="wait" id="ios"><div class="c"><div class="kicker">For iPhone users</div><h2 class="title">iOS is next.</h2><p class="sub">Join the waitlist and I’ll let you know when the iPhone build is ready to test and when Vocam reaches the App Store.</p><form class="form" action="https://formspree.io/f/mldnbbjw" method="POST"><input type="hidden" name="interest" value="Vocam iOS waitlist"><input type="email" name="email" required placeholder="you@example.com"><button class="btn primary" type="submit">Join iOS waitlist</button></form><div id="wait-status" class="status"></div></div></section>
-<section class="web"><div class="c"><div class="webbox"><div><div class="kicker" style="text-align:left">Prefer your browser?</div><h2>The web version is still here.</h2><p>The Android app is now the main Vocam experience, but you can continue trying Vocam from the web too.</p><a class="btn" style="background:#eef5fa;color:var(--d)" href="./web">Try Vocam on the web →</a></div><div class="badge">🌐 Web app<br><small style="font-weight:500;color:var(--mut)">Secondary to the mobile experience</small></div></div></div></section>
-</main>
-<footer><div class="c"><p>© 2026 Vocam.</p><p><a href="https://forms.gle/p579tQKHgEg8omQ97" target="_blank" rel="noopener">Share feedback</a></p><p><a href="mailto:vocam.app@gmail.com">Contact</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms-of-service.html">Terms of Service</a></p></div></footer>
-<script>
-const f=document.querySelector(".form"),s=document.getElementById("wait-status");
-f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector("button"),t=b.textContent;b.disabled=true;b.textContent="Sending...";s.textContent="";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(!r.ok)throw 0;f.reset();s.textContent="You’re on the iOS waitlist — thank you!"}catch(_){s.textContent="Something went wrong. Please try again."}finally{b.disabled=false;b.textContent=t}});
-</script>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap nav">
+      <a class="brand" href="#top"><img src="vocam_64x64.png" alt=""> Vocam</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#try">Try it</a></li>
+        <li><a href="#demo">See the app</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#ios">iOS</a></li>
+        <li><a class="nav-cta" data-play="hero" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch">Google Play</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Free visual vocabulary app</div>
+          <h1>Point your camera. <em>Learn the word.</em></h1>
+          <p class="lead">Vocam turns everyday objects and text into vocabulary. See the translation, hear the pronunciation, save the word, and practice with quizzes. Live on Google Play, with iOS coming soon.</p>
+          <div class="actions">
+            <a class="btn btn-primary" data-play="hero" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch">Download on Google Play</a>
+            <a class="btn btn-mint" href="#try">Try a room in your browser</a>
+            <a class="btn btn-ghost" data-ios href="#ios">Coming soon to the App Store</a>
+          </div>
+          <p class="meta">Also on the <a href="./web">web</a> · <a href="https://forms.gle/p579tQKHgEg8omQ97" target="_blank" rel="noopener">Share feedback</a></p>
+        </div>
+        <div class="hero-visual">
+          <div class="blob" aria-hidden="true"></div>
+          <div class="phone">
+            <video data-loop data-src="media/loops/chinese-scan.mp4" poster="media/stills/01-chinese-detected-labels.webp" muted loop playsinline preload="none" aria-label="Vocam scanning a room and labeling objects in Chinese"></video>
+          </div>
+          <img class="scan-card" src="media/art/scan-moment.webp" alt="Illustration of someone scanning a bedroom with a phone" width="900" height="900">
+        </div>
+      </div>
+    </section>
+
+    <section class="try" id="try">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Interactive demo</div>
+          <h2>Scan a scene, save a word, then quiz yourself</h2>
+          <p>This browser demo uses original illustrations and a small set of checked translations. The full app can scan your own photos, typed words, and camera view.</p>
+        </div>
+        <div class="try-shell">
+          <div class="scene-card">
+            <div class="scene-toolbar">
+              <div class="pills">
+                <button class="pill" type="button" data-scene="bedroom" aria-pressed="true">Bedroom</button>
+                <button class="pill" type="button" data-scene="kitchen" aria-pressed="false">Kitchen table</button>
+              </div>
+              <button class="btn btn-lime" type="button" id="scan-btn">Scan scene</button>
+            </div>
+            <div class="pills" id="lang-pills" style="padding:12px 16px 0"></div>
+            <div class="scene-stage" id="scene-stage">
+              <img id="scene-image" src="media/art/bedroom-scene.webp" alt="Illustrated bedroom with a wardrobe, backpack, bed, lamp, window, and plants" width="1600" height="900">
+              <div id="hotspot-layer"></div>
+              <div class="scan-beam" id="scan-beam" aria-hidden="true"></div>
+            </div>
+            <p class="scene-help">Tap an object to reveal the word. Switch languages, listen, and save words to your pocket list.</p>
+          </div>
+          <aside class="panel">
+            <div id="word-empty">
+              <h3>Your word card</h3>
+              <p>Scan the scene or tap an object. You can also type a word from the demo list.</p>
+            </div>
+            <div id="word-detail" hidden>
+              <div class="word-kicker" id="word-lang">Chinese</div>
+              <div class="word-main" id="word-main"></div>
+              <div class="reading" id="word-reading"></div>
+              <p id="word-en"></p>
+              <div class="panel-actions">
+                <button class="btn btn-mint" type="button" id="hear-word">Listen</button>
+                <button class="btn btn-primary" type="button" id="save-word">Save word</button>
+              </div>
+              <div class="example" id="word-example" hidden>
+                <p id="example-text"></p>
+                <p class="reading" id="example-reading"></p>
+                <p id="example-en"></p>
+                <button class="btn btn-ghost" type="button" id="hear-example">Play example</button>
+              </div>
+            </div>
+            <p class="status-line" id="audio-status" role="status"></p>
+            <p class="sr" id="live-word" aria-live="polite"></p>
+            <form class="type-row" id="type-form">
+              <label class="sr" for="type-word">Type a word</label>
+              <input id="type-word" name="word" placeholder="Type wardrobe, lamp, cup..." autocomplete="off">
+              <button class="btn btn-ghost" type="submit">Look up</button>
+            </form>
+            <p class="status-line" id="type-status" role="status"></p>
+            <h3 style="margin-top:18px">Pocket vocabulary <span id="saved-count">0</span></h3>
+            <div class="saved-list" id="saved-list"></div>
+          </aside>
+        </div>
+
+        <div class="practice-grid">
+          <div class="saved-card">
+            <h3>Flip through saved words</h3>
+            <div class="flash" id="flash-card" tabindex="0" role="button" aria-label="Flip flashcard"></div>
+            <div class="panel-actions">
+              <button class="btn btn-ghost" type="button" id="flash-hear">Listen</button>
+              <button class="btn btn-primary" type="button" id="flash-next">Next card</button>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <h3>Mini quiz</h3>
+            <div id="quiz-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">From the real app</div>
+          <h2>Watch Vocam scan, save, and practice</h2>
+          <p>These muted loops are real screen recordings from the demo. Videos play only when they are on screen.</p>
+        </div>
+        <div class="demo-row">
+          <article class="demo-card">
+            <div class="phone small">
+              <video data-loop data-src="media/loops/chinese-scan.mp4" poster="media/stills/01-chinese-detected-labels.webp" muted loop playsinline preload="none" aria-label="Chinese object labels appearing over a room scan"></video>
+            </div>
+            <h3>Scan a room</h3>
+            <p>Chinese labels appear over a wardrobe, backpack, bedding, and bed.</p>
+          </article>
+          <article class="demo-card">
+            <div class="phone small">
+              <video data-loop data-src="media/loops/icelandic-scan.mp4" poster="media/stills/03-icelandic-word-list.webp" muted loop playsinline preload="none" aria-label="Icelandic word list being saved to vocabulary"></video>
+            </div>
+            <h3>Save the words</h3>
+            <p>Six Icelandic words are saved, including bakpoki, rúm, and lampi.</p>
+          </article>
+          <article class="demo-card">
+            <div class="phone small">
+              <video data-loop data-src="media/loops/vocabulary.mp4" poster="media/stills/06-vocabulary.webp" muted loop playsinline preload="none" aria-label="Saved Icelandic vocabulary card for lampi"></video>
+            </div>
+            <h3>Open a saved card</h3>
+            <p>The lampi card shows an example sentence and its English translation.</p>
+          </article>
+          <article class="demo-card">
+            <div class="phone small">
+              <video data-loop data-src="media/loops/quiz.mp4" poster="media/stills/07-quiz.webp" muted loop playsinline preload="none" aria-label="Icelandic practice quiz with listening and sentence questions"></video>
+            </div>
+            <h3>Practice</h3>
+            <p>Sentence completion, a listening question, and a results screen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">App screens</div>
+          <h2>The same flow, captured from the demo</h2>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="media/stills/01-chinese-detected-labels.webp" alt="Chinese scan showing labels for wardrobe, backpack, bedding, and bed" width="720" height="1464" loading="lazy"><figcaption>Objects labeled in Chinese</figcaption></figure>
+          <figure class="shot"><img src="media/stills/02-chinese-example.webp" alt="Chinese word list with an example sentence for wardrobe" width="720" height="1464" loading="lazy"><figcaption>Example sentence for 衣柜</figcaption></figure>
+          <figure class="shot"><img src="media/stills/05-saved-confirmation.webp" alt="Saved to vocabulary confirmation for six Icelandic words" width="720" height="1464" loading="lazy"><figcaption>Saved to vocabulary</figcaption></figure>
+          <figure class="shot"><img src="media/stills/08-practice-complete.webp" alt="Practice complete screen with score and words to revise" width="720" height="1464" loading="lazy"><figcaption>Practice complete</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">How it works</div>
+          <h2>Point. Learn. Practice.</h2>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="num">1</div><h3>Point, upload, or type</h3><p>Use the camera on everyday objects or text, upload a photo, or type a word.</p></article>
+          <article class="step"><div class="num">2</div><h3>See and hear the word</h3><p>Vocam shows the translation, pronunciation, and example sentences.</p></article>
+          <article class="step"><div class="num">3</div><h3>Save and practice</h3><p>Keep useful words, then review them with flashcards and quizzes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap promo">
+        <div class="promo-player">
+          <img id="promo-poster" src="media/promo/chinese-room-poster.webp" alt="Still from the Vocam Chinese room promo video" width="540" height="960">
+          <video id="promo-video" hidden playsinline preload="none" controls poster="media/promo/chinese-room-poster.webp">
+            <source src="media/promo/chinese-room.mp4" type="video/mp4">
+          </video>
+          <button class="btn btn-mint play-promo" type="button" id="promo-play">Play the 20 second promo</button>
+        </div>
+        <div>
+          <div class="kicker">Watch with sound</div>
+          <h2>A short look at scanning a room in Chinese</h2>
+          <p class="lead">This optional promo includes voiceover. It plays only when you press play.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What you can do</div>
+          <h2>A camera-first way to collect words</h2>
+        </div>
+        <div class="features">
+          <article class="feature"><h3>Objects and text</h3><p>Scan objects, read text in a photo, or switch to both in the same camera view.</p></article>
+          <article class="feature"><h3>40+ languages</h3><p>Learn vocabulary across a wide range of languages, including the Chinese and Icelandic examples in this demo.</p></article>
+          <article class="feature"><h3>Pronunciation</h3><p>Hear a word or an example sentence when you want to listen.</p></article>
+          <article class="feature"><h3>Saved vocabulary</h3><p>Keep the words you actually meet instead of starting from a generic list.</p></article>
+          <article class="feature"><h3>Quizzes</h3><p>Practice with sentence completion and listening questions.</p></article>
+          <article class="feature"><h3>Free on Android</h3><p>Download Vocam on Google Play and start scanning the objects around you.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="download">
+          <div>
+            <div class="kicker" style="background:rgba(255,255,255,.12);color:#fff">Available now</div>
+            <h2>Get Vocam on Google Play</h2>
+            <p>Download the Android app, point your camera at something around you, and start a vocabulary list from your own world.</p>
+            <p class="store-note" id="ios-store-note">The iPhone app is coming soon to the App Store.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-mint" data-play="mid" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch_midpage">Get Vocam on Google Play</a>
+            <a class="btn btn-ghost" data-ios href="#ios">Coming soon to the App Store</a>
+            <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://forms.gle/p579tQKHgEg8omQ97">Share feedback</a>
+          </div>
+        </div>
+
+        <div class="wait" id="ios">
+          <div class="kicker">For iPhone users</div>
+          <h2>Coming soon to the App Store</h2>
+          <p>Join the waitlist and we will let you know when Vocam is ready on iPhone.</p>
+          <form class="form" id="ios-form" action="https://formspree.io/f/mldnbbjw" method="POST">
+            <input type="hidden" name="interest" value="Vocam iOS waitlist">
+            <label class="sr" for="ios-email">Email</label>
+            <input id="ios-email" type="email" name="email" required placeholder="you@example.com">
+            <button class="btn btn-primary" type="submit">Join iOS waitlist</button>
+          </form>
+          <div id="wait-status" class="status-line" role="status"></div>
+        </div>
+
+        <div class="social">
+          <a href="https://www.instagram.com/vocam.app/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@vocam.app" target="_blank" rel="noopener">TikTok</a>
+          <a href="./web">Try the web version</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Vocam.</p>
+      <p><a href="https://forms.gle/p579tQKHgEg8omQ97" target="_blank" rel="noopener">Share feedback</a></p>
+      <p>
+        <a href="mailto:vocam.app@gmail.com">Contact</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/vocab.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>

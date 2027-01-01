@@ -3,7 +3,7 @@
     play: "https://play.google.com/store/apps/details?id=app.vocam.mobile.dev",
     playHero: "https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch",
     playMid: "https://play.google.com/store/apps/details?id=app.vocam.mobile.dev&referrer=utm_source%3Dvocam_website%26utm_medium%3Dwebsite%26utm_campaign%3Dandroid_launch_midpage",
-    iosLive: false,
+    iosLive: true,
     iosUrl: "https://apps.apple.com/app/id6847349758"
   };
 
@@ -67,20 +67,16 @@
       if (!el.getAttribute("href") || el.getAttribute("href") === "#") el.href = STORES.play;
     });
     $all("[data-ios]").forEach((el) => {
+      el.href = STORES.iosLive ? STORES.iosUrl : "#download";
       if (STORES.iosLive) {
-        el.href = STORES.iosUrl;
-        el.textContent = "Download on the App Store";
+        el.target = "_blank";
+        el.rel = "noopener";
         el.removeAttribute("aria-disabled");
-      } else {
-        el.href = "#ios";
-        el.textContent = "Coming soon to the App Store";
       }
     });
     const note = $("#ios-store-note");
-    if (note) {
-      note.textContent = STORES.iosLive
-        ? "Vocam is now on the App Store."
-        : "The iPhone app is coming soon to the App Store.";
+    if (note && STORES.iosLive) {
+      note.textContent = "Free on the App Store and Google Play.";
     }
   }
 
@@ -439,31 +435,6 @@
       this.hidden = true;
     });
 
-    const form = $("#ios-form");
-    const waitStatus = $("#wait-status");
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
-      const button = form.querySelector("button");
-      const label = button.textContent;
-      button.disabled = true;
-      button.textContent = "Sending...";
-      waitStatus.textContent = "";
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
-        });
-        if (!response.ok) throw new Error("bad");
-        form.reset();
-        waitStatus.textContent = "You are on the iOS waitlist. Thank you!";
-      } catch (_) {
-        waitStatus.textContent = "Something went wrong. Please try again.";
-      } finally {
-        button.disabled = false;
-        button.textContent = label;
-      }
-    });
   }
 
   function setupMedia() {

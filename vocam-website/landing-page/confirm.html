@@ -133,6 +133,10 @@
             gap: 1rem;
             margin-top: 2rem;
         }
+
+        .action-buttons .store-badge {
+            width: 100%;
+        }
         
         .btn-primary {
             background: var(--primary-medium);
@@ -172,6 +176,52 @@
             background: var(--primary-medium);
             color: white;
             transform: translateY(-1px);
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #111;
+            color: #fff;
+            padding: 12px 20px;
+            border: 1px solid #111;
+            border-radius: 12px;
+            text-decoration: none;
+            min-width: 180px;
+            transition: all 0.3s ease;
+        }
+
+        .store-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .store-badge svg {
+            width: 26px;
+            height: 26px;
+            flex: 0 0 auto;
+        }
+
+        .store-badge span {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.05;
+            text-align: left;
+        }
+
+        .store-badge small {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            opacity: 0.92;
+        }
+
+        .store-badge strong {
+            font-size: 1.08rem;
+            font-weight: 800;
         }
         
         .help-section {
@@ -256,9 +306,11 @@
             }
             
             .btn-primary,
-            .btn-secondary {
-                padding: 14px 24px;
+            .btn-secondary,
+            .store-badge {
+                padding: 12px 18px;
                 font-size: 1rem;
+                width: 100%;
             }
         }
     </style>
@@ -287,7 +339,14 @@
                 <p class="subtitle" id="successSubtitle">You can close this page. Open Vocam on your phone and Sign In with this email, even if this page was slow to load.</p>
                 
                 <div class="action-buttons">
-                    <a class="btn-primary" id="downloadAppBtn" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev" target="_blank" rel="noopener">Get Vocam on Google Play</a>
+                    <a class="store-badge" id="downloadIosBtn" href="https://apps.apple.com/app/id6847349758" target="_blank" rel="noopener" aria-label="Download on the App Store">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.63c.03 3.24 2.84 4.32 2.87 4.33-.02.08-.45 1.54-1.48 3.05-.89 1.3-1.82 2.6-3.28 2.63-1.43.03-1.89-.85-3.53-.85-1.64 0-2.15.82-3.5.88-1.41.05-2.48-1.41-3.38-2.71-1.84-2.66-3.25-7.52-1.36-10.8.94-1.63 2.62-2.66 4.44-2.69 1.39-.03 2.7.93 3.53.93.84 0 2.41-1.15 4.06-.98.69.03 2.63.28 3.88 2.1-.1.06-2.32 1.35-2.25 4.11zM14.5 4.8c.75-.91 1.26-2.17 1.12-3.43-1.08.04-2.39.72-3.17 1.63-.7.8-1.31 2.09-1.15 3.32 1.21.09 2.45-.61 3.2-1.52z"/></svg>
+                        <span><small>Download on the</small><strong>App Store</strong></span>
+                    </a>
+                    <a class="store-badge" id="downloadAppBtn" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 2.4c-.4.2-.7.7-.7 1.3v16.6c0 .6.3 1.1.7 1.3l9.4-9.6L4.3 2.4zm10.6 8.3 2.5-2.5-11.2-6.4 8.7 8.9zm0 2.6-8.7 8.9 11.2-6.4-2.5-2.5zm3.6-3.6-2.1 2.1 2.1 2.1 2.5-1.4c.8-.5.8-1.4 0-1.9l-2.5-1.4z"/></svg>
+                        <span><small>Get it on</small><strong>Google Play</strong></span>
+                    </a>
                 </div>
 
                 <div id="recoveryForm" style="display:none; text-align:left; margin-top:1.5rem;">
@@ -311,7 +370,14 @@
                 <p class="subtitle">We couldn't verify your email. The link may have expired or already been used.</p>
                 
                 <div class="action-buttons">
-                    <button class="btn-primary" id="downloadAppBtnError">Try Mobile App</button>
+                    <a class="store-badge" href="https://apps.apple.com/app/id6847349758" target="_blank" rel="noopener" aria-label="Download on the App Store">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.63c.03 3.24 2.84 4.32 2.87 4.33-.02.08-.45 1.54-1.48 3.05-.89 1.3-1.82 2.6-3.28 2.63-1.43.03-1.89-.85-3.53-.85-1.64 0-2.15.82-3.5.88-1.41.05-2.48-1.41-3.38-2.71-1.84-2.66-3.25-7.52-1.36-10.8.94-1.63 2.62-2.66 4.44-2.69 1.39-.03 2.7.93 3.53.93.84 0 2.41-1.15 4.06-.98.69.03 2.63.28 3.88 2.1-.1.06-2.32 1.35-2.25 4.11zM14.5 4.8c.75-.91 1.26-2.17 1.12-3.43-1.08.04-2.39.72-3.17 1.63-.7.8-1.31 2.09-1.15 3.32 1.21.09 2.45-.61 3.2-1.52z"/></svg>
+                        <span><small>Download on the</small><strong>App Store</strong></span>
+                    </a>
+                    <a class="store-badge" id="downloadAppBtnError" href="https://play.google.com/store/apps/details?id=app.vocam.mobile.dev" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 2.4c-.4.2-.7.7-.7 1.3v16.6c0 .6.3 1.1.7 1.3l9.4-9.6L4.3 2.4zm10.6 8.3 2.5-2.5-11.2-6.4 8.7 8.9zm0 2.6-8.7 8.9 11.2-6.4-2.5-2.5zm3.6-3.6-2.1 2.1 2.1 2.1 2.5-1.4c.8-.5.8-1.4 0-1.9l-2.5-1.4z"/></svg>
+                        <span><small>Get it on</small><strong>Google Play</strong></span>
+                    </a>
                     <a href="/web" class="btn-secondary">Try Web Version</a>
                 </div>
 
@@ -332,6 +398,7 @@
         const SUPABASE_URL = 'https://wotrxczhjxfhqznnjxgq.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndvdHJ4Y3poanhmaHF6bm5qeGdxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTE5MTcxNjcsImV4cCI6MjA2NzQ5MzE2N30.2bHXOE9EFVBMRmReJ6jMu0XOWmR_LrxArZuZc5O5pq8';
         const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.vocam.mobile.dev';
+        const APP_STORE_URL = 'https://apps.apple.com/app/id6847349758';
 
         const urlParams = new URLSearchParams(window.location.search);
         const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
@@ -365,11 +432,17 @@
         function setupDownloadButtons() {
             document.querySelectorAll('#downloadAppBtn, #downloadAppBtnError').forEach((btn) => {
                 if (btn.tagName === 'A') {
+                    btn.href = PLAY_STORE_URL;
                     return;
                 }
                 btn.addEventListener('click', function () {
                     window.open(PLAY_STORE_URL, '_blank');
                 });
+            });
+            document.querySelectorAll('#downloadIosBtn').forEach((btn) => {
+                if (btn.tagName === 'A') {
+                    btn.href = APP_STORE_URL;
+                }
             });
         }
 
